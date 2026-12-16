@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - "resourcepack/**"
+      - "scripts/**"
       - "docs/**"
       - ".github/workflows/validate-pack.yml"
   pull_request:
     paths:
       - "resourcepack/**"
+      - "scripts/**"
       - "docs/**"
       - ".github/workflows/validate-pack.yml"
   workflow_dispatch:
@@ -24,31 +26,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate JSON files
-        shell: bash
-        run: |
-          set -euo pipefail
-          mapfile -t json_files < <(find resourcepack -type f -name '*.json' -print 2>/dev/null | sort)
-          if [ "${#json_files[@]}" -eq 0 ]; then
-            echo "No hay JSON del pack todavía; la validación del manifiesto queda pendiente de integrar la plantilla oficial."
-            exit 0
-          fi
-          for file in "${json_files[@]}"; do
-            echo "Validando $file"
-            python -m json.tool "$file" >/dev/null
-          done
-
-      - name: Check official pack manifest
+      - name: Check for official manifest
         id: manifest
         shell: bash
         run: |
           if [ -f resourcepack/pack.json ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
-            python -m json.tool resourcepack/pack.json >/dev/null
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Plantilla oficial aún no integrada. No se generará un ZIP que el juego pueda rechazar."
+            echo "Plantilla oficial pendiente: se valida el repositorio, pero no se fabrica un ZIP inválido."
           fi
+
+      - name: Validate resource pack
+        if: steps.manifest.outputs.ready == 'true'
+        run: python3 scripts/check_pack.py
 
       - name: Build installable ZIP
         if: steps.manifest.outputs.ready == 'true'
