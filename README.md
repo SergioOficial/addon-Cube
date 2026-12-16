@@ -18,7 +18,7 @@ Un pack de recursos puede cambiar modelos, sonidos y texturas de bloque. No modi
 
 ## Compatibilidad
 
-**Objetivo:** Cube Unbound de pago 0.6. Los packs de recursos son exclusivos de esa edición según la documentación oficial. La compatibilidad final queda pendiente de probar el ZIP en el juego.
+**Plantilla oficial disponible:** catálogo comunitario la etiqueta como pack de recursos para la edición de pago 0.6. La web oficial ya anuncia la Alfa 0.7; por eso no se afirmará compatibilidad con 0.7 hasta probar el pack en esa versión. La versión de la plantilla y la versión del juego deben verificarse juntas.
 
 ## Estructura
 
@@ -31,8 +31,8 @@ Un pack de recursos puede cambiar modelos, sonidos y texturas de bloque. No modi
 
 - [x] Repositorio y documentación base.
 - [x] Carpeta de destino preparada.
-- [x] GitHub Actions para validar JSON y empaquetar el ZIP.
-- [ ] Integrar la plantilla oficial de Cube Unbound y su `pack.json`.
+- [x] GitHub Actions para validar JSON y empaquetar el ZIP cuando exista el manifiesto.\n- [x] Validador de archivos y pruebas automáticas (JSON, extensiones, ZIP anidados y tamaño).
+- [ ] Obtener e integrar la plantilla oficial de Cube Unbound y su `pack.json` (el catálogo la identifica, pero el archivo descargable no se ha podido recuperar desde esta sesión).
 - [ ] Crear e incorporar los modelos, texturas y sonidos finales.
 - [ ] Probar instalación, carga y retirada en Cube Unbound 0.6.
 - [ ] Publicar el ZIP final como Release 0.1.0.
