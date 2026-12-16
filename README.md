@@ -1,51 +1,50 @@
 # Cube OptiFine
 
-Pack visual para Cube Unbound, inspirado en la idea de OptiFine: ofrecer una presentación visual configurable y recursos optimizados.
+Pack de recursos para Cube Unbound 0.6, inspirado en la idea de OptiFine: mejorar la presentación visual mediante modelos, texturas y sonidos optimizados.
 
 > Proyecto comunitario independiente. No está afiliado al creador de Cube Unbound ni a OptiFine.
 
-## Qué queremos conseguir
+## Objetivo
 
 - Recursos visuales propios y coherentes.
-- Modelos y texturas optimizados para evitar geometría innecesaria.
-- Variantes visuales donde el formato del juego lo permita.
-- Sonidos opcionales y ligeros.
-- ZIP instalable y versiones descargables desde GitHub Releases.
+- Modelos voxel optimizados, sin geometría innecesaria.
+- Texturas ligeras y legibles.
+- Sonidos opcionales y de tamaño reducido.
+- Distribución en ZIP mediante GitHub Actions y GitHub Releases.
 
-## Lo que un pack de recursos NO puede hacer
+## Límites reales
 
-Un pack de recursos puede cambiar modelos, sonidos y texturas de bloque, pero no modifica por sí solo el motor gráfico. Por eso no anunciaremos shaders reales, sombras dinámicas nuevas, controles de renderizado ni aumentos garantizados de FPS. Esas funciones necesitarían soporte específico del motor o una API/plugin nativo.
+Un pack de recursos puede cambiar modelos, sonidos y texturas de bloque. No modifica por sí solo el motor gráfico: no puede añadir shaders reales, sombras dinámicas, controles de renderizado ni garantizar más FPS. No se anunciarán esas funciones sin soporte específico del motor.
 
 ## Compatibilidad
 
-La guía oficial consultada indica:
-- La alfa gratuita 0.2.5.2 admite mods de contenido.
-- Los packs de recursos (carpeta `resourcepacks/`) son para la edición de pago 0.6.
-- En Android, los ZIP de mods se abren con Cube Unbound; la instalación de packs debe seguir el flujo que indique la versión compatible.
+**Objetivo:** Cube Unbound de pago 0.6. Los packs de recursos son exclusivos de esa edición según la documentación oficial. La compatibilidad final queda pendiente de probar el ZIP en el juego.
 
-**Objetivo inicial:** pack de recursos para Cube Unbound 0.6. No se marcará como compatible hasta probarlo en el juego.
+## Estructura
 
-## Estructura del proyecto
+- `resourcepack/`: carpeta reservada para el pack oficial y sus recursos.
+- `docs/PLAN.md`: plan técnico.
+- `docs/TESTING.md`: procedimiento de validación y publicación.
+- `.github/workflows/validate-pack.yml`: valida JSON y genera un ZIP de vista previa cuando existe el manifiesto oficial.
 
-- `resourcepack/`: contenido del pack (se añadirá siguiendo la plantilla oficial).
-- `docs/`: notas de diseño, compatibilidad y pruebas.
-- `.github/workflows/`: empaquetado automático para GitHub Releases.
+## Estado de desarrollo
 
-## Estado
+- [x] Repositorio y documentación base.
+- [x] Carpeta de destino preparada.
+- [x] GitHub Actions para validar JSON y empaquetar el ZIP.
+- [ ] Integrar la plantilla oficial de Cube Unbound y su `pack.json`.
+- [ ] Crear e incorporar los modelos, texturas y sonidos finales.
+- [ ] Probar instalación, carga y retirada en Cube Unbound 0.6.
+- [ ] Publicar el ZIP final como Release 0.1.0.
 
-- [x] Repositorio inicializado.
-- [x] Alcance realista definido.
-- [ ] Integrar la plantilla oficial y su `pack.json`.
-- [ ] Crear el primer conjunto de recursos optimizados.
-- [ ] Validar la carga en Cube Unbound 0.6.
-- [ ] Generar ZIP de instalación.
-- [ ] Publicar Release 0.1.0.
+**Importante:** todavía no hay un ZIP instalable. El workflow evita crear uno falso mientras falte el `pack.json` oficial. No se inventó un manifiesto porque el juego necesita su formato exacto.
 
-## Documentación oficial
+## Documentación
 
-- [Guía de mods](https://wiki.cubeunbound.com/modding.html)
-- [Aprende a crear un pack de recursos](https://comunidad.cubeunbound.com/aprende.html)
+- [Guía oficial de mods](https://wiki.cubeunbound.com/modding.html)
+- [Aprende a crear packs](https://comunidad.cubeunbound.com/aprende.html)
 - [Plantilla oficial de pack de recursos](https://comunidad.cubeunbound.com/ver.html?id=o-plantilla-pack-recursos)
+- [Pruebas y publicación](docs/TESTING.md)
 
 ## Créditos
 
