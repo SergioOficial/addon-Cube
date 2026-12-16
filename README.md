@@ -1,39 +1,52 @@
 # Cube OptiFine
 
-Addon visual para Cube Unbound, distribuido desde GitHub.
+Pack visual para Cube Unbound, inspirado en la idea de OptiFine: ofrecer una presentación visual configurable y recursos optimizados.
 
-## Objetivo
+> Proyecto comunitario independiente. No está afiliado al creador de Cube Unbound ni a OptiFine.
 
-Crear una experiencia visual mejorada inspirada en OptiFine, usando únicamente los formatos de contenido que Cube Unbound admite oficialmente.
+## Qué queremos conseguir
 
-### Alcance previsto
-- Pack de recursos con modelos, sonidos e imágenes compatibles.
-- Texturas de bloques de mayor definición cuando el juego y el formato de recursos las admitan.
-- Variantes visuales y mejoras de presentación sin alterar las reglas del juego.
-- ZIP instalable desde el menú **Mods** / apertura del ZIP en Android, según la versión compatible.
-- Versiones publicadas en GitHub Releases.
+- Recursos visuales propios y coherentes.
+- Modelos y texturas optimizados para evitar geometría innecesaria.
+- Variantes visuales donde el formato del juego lo permita.
+- Sonidos opcionales y ligeros.
+- ZIP instalable y versiones descargables desde GitHub Releases.
 
-## Compatibilidad importante
+## Lo que un pack de recursos NO puede hacer
 
-La documentación oficial de Cube Unbound indica que los packs de recursos se instalan en `resourcepacks/` y que, actualmente, son compatibles con la edición de pago 0.6. La edición gratuita 0.2.x admite mods de contenido, pero no packs de recursos.
+Un pack de recursos puede cambiar modelos, sonidos y texturas de bloque, pero no modifica por sí solo el motor gráfico. Por eso no anunciaremos shaders reales, sombras dinámicas nuevas, controles de renderizado ni aumentos garantizados de FPS. Esas funciones necesitarían soporte específico del motor o una API/plugin nativo.
 
-Este proyecto no promete shaders, sombras dinámicas, iluminación avanzada ni aumento de FPS: esas funciones dependen del motor del juego y no se pueden añadir mediante un pack de recursos corriente.
+## Compatibilidad
+
+La guía oficial consultada indica:
+- La alfa gratuita 0.2.5.2 admite mods de contenido.
+- Los packs de recursos (carpeta `resourcepacks/`) son para la edición de pago 0.6.
+- En Android, los ZIP de mods se abren con Cube Unbound; la instalación de packs debe seguir el flujo que indique la versión compatible.
+
+**Objetivo inicial:** pack de recursos para Cube Unbound 0.6. No se marcará como compatible hasta probarlo en el juego.
+
+## Estructura del proyecto
+
+- `resourcepack/`: contenido del pack (se añadirá siguiendo la plantilla oficial).
+- `docs/`: notas de diseño, compatibilidad y pruebas.
+- `.github/workflows/`: empaquetado automático para GitHub Releases.
 
 ## Estado
 
-- [x] Repositorio creado.
-- [ ] Confirmar la versión de Cube Unbound que se usará como objetivo.
-- [ ] Incorporar la plantilla oficial de pack de recursos.
-- [ ] Crear los primeros recursos visuales.
-- [ ] Validar la estructura del ZIP en el juego.
-- [ ] Publicar la primera versión en GitHub Releases.
+- [x] Repositorio inicializado.
+- [x] Alcance realista definido.
+- [ ] Integrar la plantilla oficial y su `pack.json`.
+- [ ] Crear el primer conjunto de recursos optimizados.
+- [ ] Validar la carga en Cube Unbound 0.6.
+- [ ] Generar ZIP de instalación.
+- [ ] Publicar Release 0.1.0.
 
-## Fuentes oficiales
+## Documentación oficial
 
 - [Guía de mods](https://wiki.cubeunbound.com/modding.html)
-- [Comunidad: cómo crear un pack de recursos](https://comunidad.cubeunbound.com/aprende.html)
+- [Aprende a crear un pack de recursos](https://comunidad.cubeunbound.com/aprende.html)
 - [Plantilla oficial de pack de recursos](https://comunidad.cubeunbound.com/ver.html?id=o-plantilla-pack-recursos)
 
 ## Créditos
 
-Proyecto comunitario independiente de SergioOficial. No es un producto oficial ni está afiliado al desarrollador de Cube Unbound.
+SergioOficial — proyecto comunitario independiente.
