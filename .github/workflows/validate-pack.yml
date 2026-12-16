@@ -6,12 +6,14 @@ on:
     paths:
       - "resourcepack/**"
       - "scripts/**"
+      - "tests/**"
       - "docs/**"
       - ".github/workflows/validate-pack.yml"
   pull_request:
     paths:
       - "resourcepack/**"
       - "scripts/**"
+      - "tests/**"
       - "docs/**"
       - ".github/workflows/validate-pack.yml"
   workflow_dispatch:
@@ -26,6 +28,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Run validator tests
+        run: |
+          python3 -m unittest discover -s tests -v
+
       - name: Check for official manifest
         id: manifest
         shell: bash
@@ -34,7 +40,7 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Plantilla oficial pendiente: se valida el repositorio, pero no se fabrica un ZIP inválido."
+            echo "Plantilla oficial pendiente: no se genera un ZIP inválido."
           fi
 
       - name: Validate resource pack
