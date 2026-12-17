@@ -1,9 +1,7 @@
-CUBE OPTIFINE - BOSQUE MINECRAFT
+CUBE OPTIFINE 0.2.0
+Texturas pixel art inspiradas en Minecraft para bloques existentes de Cube Unbound.
 
-Resource pack de bloques para Cube Unbound Alfa 0.6.2 o posterior con soporte de resource packs.
+Incluye abedul y pino de la versión anterior; acacia, jungla, manglar, arce y palma; hojas de bambú; hojas con bayas rojas; bloque berries; y texturas genéricas wood, leaves y planks.
 
-Incluye texturas 16x16 opacas para birch_wood, birch_leaves, birch_planks, pine_wood y pine_leaves. No añade bloques ni cambia reglas.
-
-Instalacion: coloca la carpeta Cube-OptiFine junto a la carpeta mods, dentro de resourcepacks, y activa el pack en el menu Packs de recursos. Pulsa F4 para recargar cambios con el juego abierto.
-
-La edicion gratuita no admite resource packs. Estas texturas visten bloques existentes; no cambian la forma ni la silueta de los arboles.
+Instalación: coloca la carpeta del pack dentro de resourcepacks y actívalo desde Packs de recursos. Requiere una versión de Cube Unbound que admita resource packs.
+Nota: las texturas cambian la apariencia de bloques existentes; no añaden árboles, bloques ni mecánicas.
